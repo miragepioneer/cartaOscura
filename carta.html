@@ -1,0 +1,179 @@
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carta para Ti</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff0f5;
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .envelope {
+        width: 300px;
+        height: 200px;
+        background: #d63384;
+        position: relative;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .envelope:hover {
+        transform: scale(1.05);
+      }
+
+      .flap {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #f06292;
+        clip-path: polygon(0 0, 100% 0, 50% 60%);
+        transition: transform 1s ease-in-out;
+        transform-origin: top center;
+      }
+
+      .card {
+        position: absolute;
+        width: 280px;
+        height: 260px;
+        background: white;
+        top: 20px;
+        left: 10px;
+        border-radius: 5px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+      }
+
+      .card.show {
+        opacity: 1;
+      }
+
+      .card p {
+        margin: 0;
+        margin-bottom: 10px;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+
+      .card p.reveal {
+        opacity: 1;
+      }
+
+      .final {
+        font-weight: bold;
+        font-style: italic;
+        color: #d63384;
+      }
+
+      .reveal-btn {
+        margin-top: 10px;
+        background: #d63384;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .final-surprise {
+        margin-top: 40px;
+        padding: 20px;
+        font-size: 1.4em;
+        text-align: center;
+        border: 2px dashed #ff4f81;
+        border-radius: 10px;
+        background: rgba(255, 240, 245, 0.15);
+        color: #ff99b0;
+        box-shadow: 0 0 10px rgba(255, 105, 135, 0.3);
+        animation: pulse 2s infinite ease-in-out, fadeIn 2s forwards;
+        display: none;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.9;
+        }
+        50% {
+          transform: scale(1.03);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 0.9;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="envelope" onclick="openEnvelope()">
+      <div class="flap" id="flap"></div>
+      <div class="card" id="card">
+        <p id="line1">Desde que te vi, supe que eras distinta...</p>
+        <p id="line2">Hay algo en tu mirada que calma tormentas...</p>
+        <p id="line3">Y cada palabra tuya, suena a hogar...</p>
+        <p class="final" id="final">
+          No soy empalagoso… pero para ti, me permito serlo cuando el momento lo
+          merece.
+        </p>
+        <button class="reveal-btn" onclick="revealNext(event)">
+          Siguiente
+        </button>
+      </div>
+
+      <div class="final-surprise hidden" id="finalSurprise">
+        <p>🖤 “--- De alguien que te piensa Bonito”</p>
+      </div>
+    </div>
+
+    <script>
+      let currentLine = 0;
+      const flap = document.getElementById("flap");
+      const card = document.getElementById("card");
+      const lines = [
+        document.getElementById("line1"),
+        document.getElementById("line2"),
+        document.getElementById("line3"),
+        document.getElementById("final"),
+      ];
+
+      function openEnvelope() {
+        flap.style.transform = "rotateX(-180deg)";
+        setTimeout(() => {
+          card.classList.add("show");
+          lines[0].classList.add("reveal");
+          currentLine = 1;
+        }, 800);
+      }
+
+      function revealNext(event) {
+        event.stopPropagation();
+        if (currentLine < lines.length) {
+          lines[currentLine].classList.add("reveal");
+          currentLine++;
+        } else {
+          event.target.style.display = "none";
+          openEnvelope();
+          var car = document.getElementById("card");
+          car.style.display = "none";
+          document.getElementById("finalSurprise").style.display = "block";
+        }
+      }
+
+      // Mostrar mensaje sorpresa al terminar
+      if (currentIndex === phrases.length) {
+        document.getElementById("finalSurprise").style.display = "block";
+      }
+    </script>
+  </body>
+</html>
